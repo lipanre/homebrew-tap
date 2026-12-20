@@ -74,6 +74,32 @@ brew install --cask lipanre/tap/purge
 
 Purge 会将清理项目默认移入“废纸篓”，并支持通过 Sparkle 自动更新。
 
+### frp-panel
+
+后台 Agent 服务（由 `brew services` 管理，需要 root）。
+
+```bash
+brew install lipanre/tap/frp-panel
+```
+
+- 项目：[lipanre/frp-panel](https://github.com/lipanre/frp-panel)
+- 当前构建：[`wg-fix-latest`](https://github.com/lipanre/frp-panel/releases/tag/wg-fix-latest)（WireGuard 修复版，Apple Silicon / Intel）
+- 配置文件固定路径：`$(brew --prefix)/etc/frp-panel/agent.env`
+  - Apple Silicon：`/opt/homebrew/etc/frp-panel/agent.env`
+  - Intel：`/usr/local/etc/frp-panel/agent.env`
+
+安装后编辑该文件，至少填写 `AGENT_ID` / `AGENT_SECRET`（或 `FRPP_TOKEN`）以及 Master 地址，然后启动服务：
+
+```bash
+sudo brew services start frp-panel
+brew services info frp-panel
+tail -f "$(brew --prefix)/var/log/frp-panel.log"
+```
+
+说明：Agent 需要 root（WireGuard/TUN），因此使用 `sudo brew services` 启动；服务会注册到系统
+LaunchDaemon 并开机自启。首次 `start` 时 Homebrew 会把部分安装路径 chown 为 root，
+之后升级/卸载按提示可能需要 `sudo`。
+
 ## 更新
 
 ```bash
@@ -81,4 +107,5 @@ brew upgrade --cask lipanre/tap/yaak
 brew upgrade --cask lipanre/tap/capcap
 brew upgrade --cask lipanre/tap/tiny-rdm
 brew upgrade --cask lipanre/tap/purge
+brew upgrade frp-panel
 ```
